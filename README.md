@@ -1,335 +1,153 @@
-# Loan Management System (Python Version)
+# 📊 Loan Management System
 
-A complete desktop application for managing loan systems, installments, and customer information.
+[![Python Version](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![GUI Framework](https://img.shields.io/badge/GUI-PyQt6-darkgreen?logo=qt&logoColor=white)](https://www.qt.io/)
+[![Database](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
+[![License](https://img.shields.io/badge/License-Proprietary-red)](#license)
 
-## Features
-
-✅ **Customer Management**
-- Register unlimited customers
-- Store customer photos and CNIC images
-- Search by name, phone, or CNIC
-- Edit customer information
-
-✅ **Loan Management**
-- Create loan plans for products
-- Auto-calculate monthly installments
-- Support for interest rates
-- Flexible loan duration (1-36 months)
-- Automatic installment schedule generation
-
-✅ **Installment Tracking**
-- View detailed installment schedules
-- Mark payments as paid
-- Track payment history
-- Automatic calculation of remaining balance
-
-✅ **Payment Management**
-- Record payment dates
-- Track overdue payments
-- Payment notifications
-- Payment history
-
-✅ **Reports & Analytics**
-- Active loans report
-- Overdue payments report
-- Revenue statistics
-- Customer analytics
-- Export to Excel
-
-✅ **Security**
-- User authentication (Admin/Employee roles)
-- Role-based access control
-- Audit logging
-- Database backup functionality
-
-## System Requirements
-
-- **Python**: 3.8 or higher
-- **Operating System**: Windows, macOS, or Linux
-- **RAM**: 2GB minimum
-- **Disk Space**: 500MB
-
-## Installation & Setup
-
-### Step 1: Install Python
-
-Download Python from: https://www.python.org/downloads/
-
-Make sure to check "Add Python to PATH" during installation.
-
-### Step 2: Install Dependencies
-
-Open Command Prompt/Terminal in the project directory and run:
-
-```bash
-pip install -r requirements.txt
-```
-
-This will install:
-- PyQt6 (GUI framework)
-- Pillow (Image handling)
-- openpyxl (Excel export)
-- python-dateutil (Date utilities)
-
-### Step 3: Run the Application
-
-```bash
-python main.py
-```
-
-The application will launch automatically.
-
-## Default Credentials
-
-**Admin Account:**
-- Username: `admin`
-- Password: `admin123`
-
-**Employee Account:**
-- Username: `employee`
-- Password: `emp123`
-
-## Project Structure
-
-```
-python_app/
-├── main.py                          # Application entry point
-├── requirements.txt                 # Python dependencies
-├── README.md                        # This file
-│
-├── config/
-│   ├── __init__.py
-│   └── settings.py                  # Configuration & constants
-│
-├── database/
-│   ├── __init__.py
-│   ├── db_manager.py                # Database operations
-│   ├── db_models.py                 # Database schema
-│   └── loan_system.db               # SQLite database (auto-created)
-│
-├── ui/
-│   ├── __init__.py
-│   ├── main_window.py               # Main application window
-│   ├── login_window.py              # Login screen
-│   ├── dashboard.py                 # Dashboard
-│   ├── customer_management.py       # Customer management
-│   ├── customer_profile.py          # Customer profile
-│   ├── loan_management.py           # Loan creation
-│   ├── installment_management.py    # Installment tracking
-│   ├── search_window.py             # Search functionality
-│   ├── reports_window.py            # Reports & analytics
-│   └── dialogs.py                   # Common dialogs
-│
-├── utils/
-│   ├── __init__.py
-│   ├── calculations.py              # Financial calculations
-│   └── validators.py                # Input validation
-│
-└── services/
-    └── __init__.py
-```
-
-## Usage Guide
-
-### 1. Login
-- Enter username and password
-- Click LOGIN or press Enter
-- You'll be directed to the Dashboard
-
-### 2. Add a Customer
-- Click "👥 Customers" in sidebar
-- Click "➕ Add New Customer"
-- Fill in customer details
-- Click "Save"
-
-### 3. Create a Loan Plan
-- Click "📋 Create Loan" in sidebar
-- Select customer from dropdown
-- Enter product details
-- Enter pricing information
-- Set loan duration (in months)
-- System automatically calculates monthly installment
-- Click "✓ Create Loan Plan"
-
-### 4. Track Installments
-- Click "📅 Installments" in sidebar
-- View all installments or filter by status
-- Click "Mark Paid" to record payment
-- View overdue payments
-
-### 5. View Customer Profile
-- Click "👥 Customers"
-- Find customer in list
-- Click "👁️" button to view profile
-- View all loans and installments
-
-### 6. Search Customers
-- Click "🔍 Search" in sidebar
-- Enter search term (name, phone, or CNIC)
-- View matching customers
-
-### 7. Generate Reports
-- Click "📈 Reports" in sidebar
-- View different report tabs
-- Export to Excel using "📊 Export to Excel"
-
-### 8. Backup Database
-- Click "💾 Backup Database" at the bottom of sidebar
-- Database will be backed up automatically
-
-## Database Schema
-
-### Users Table
-```sql
-user_id, username, password, role, full_name, created_at
-```
-
-### Customers Table
-```sql
-customer_id, name, father_name, phone, email, cnic, 
-address, photo_path, cnic_image_path, created_at, updated_at
-```
-
-### Loans Table
-```sql
-loan_id, customer_id, product_name, company, color, total_price,
-advance_payment, remaining_balance, monthly_installment, 
-duration_months, interest_rate, start_date, status, created_at
-```
-
-### Installments Table
-```sql
-installment_id, loan_id, installment_number, due_date, amount,
-paid_status, paid_date, remaining_balance, created_at
-```
-
-### Payments Table
-```sql
-payment_id, installment_id, payment_date, amount_paid,
-payment_method, notes, created_at
-```
-
-## Loan Calculation Example
-
-**Product:** Samsung Galaxy A50
-
-**Loan Details:**
-- Total Price: Rs. 34,000
-- Advance Payment: Rs. 8,000
-- Interest Rate: 14%
-- Duration: 6 months
-
-**Calculation:**
-```
-Remaining Balance = 34,000 - 8,000 = 26,000
-With Interest = 26,000 × (1 + 0.14) = 29,640
-Monthly Installment = 29,640 ÷ 6 = 4,940
-```
-
-**Installment Schedule:** System auto-generates 6 records with Rs. 4,940 each
-
-## Configuration
-
-Edit `config/settings.py` to customize:
-
-- Default interest rate
-- Maximum/minimum loan duration
-- Currency symbol and decimal places
-- File upload limits
-- Database location
-- Backup settings
-
-## Troubleshooting
-
-### Database Errors
-- Delete `database/loan_system.db` to reset
-- Application will recreate it on next startup
-
-### Missing Dependencies
-```bash
-pip install --upgrade -r requirements.txt
-```
-
-### Port Already in Use
-- Application runs locally, no port issues
-
-### Screen Resolution Issues
-- Minimum window size: 1000×700
-- Adjust by resizing the window
-
-## Building Executable (.EXE)
-
-To create a Windows executable:
-
-```bash
-pip install pyinstaller
-pyinstaller --onefile --windowed --name "LoanManagementSystem" main.py
-```
-
-The .exe file will be in the `dist/` folder.
-
-## Features Comparison
-
-| Feature | Available |
-|---------|-----------|
-| Customer Registration | ✅ |
-| Loan Creation | ✅ |
-| Auto Installment Schedule | ✅ |
-| Payment Tracking | ✅ |
-| Reports | ✅ |
-| Excel Export | ✅ |
-| Database Backup | ✅ |
-| User Authentication | ✅ |
-| Notification System | ✅ |
-| Photo Upload | ✅ (future) |
-
-## API Reference
-
-### DatabaseManager Class
-
-**authenticate_user(username, password)**
-- Authenticates user login
-
-**add_customer(name, father_name, phone, email, cnic, address, ...)**
-- Adds new customer
-
-**create_loan(customer_id, product_name, company, ...)**
-- Creates loan plan
-
-**get_loan_installments(loan_id)**
-- Retrieves all installments for a loan
-
-**mark_installment_paid(installment_id, paid_date, amount_paid)**
-- Marks installment as paid
-
-**get_dashboard_stats()**
-- Returns statistics for dashboard
-
-For more details, see docstrings in `database/db_manager.py`
-
-## Support & Documentation
-
-For detailed usage instructions, see:
-- `SETUP_GUIDE.md` - Setup instructions
-- `USER_MANUAL.md` - User guide
-- `DATABASE_SCHEMA.md` - Database details
-
-## License
-
-This software is proprietary to the organization.
-
-## Version History
-
-**v1.0.0** (Initial Release)
-- Complete loan management system
-- All core features implemented
-- Production ready
-
-## Contact
-
-For issues or feature requests, contact support.
+A modern, offline-first desktop application built with Python and PyQt6 for managing loan systems, installments, and customer profiles. Designed as a lightweight, user-friendly desktop dashboard for retail financing and credit management. Features automated interest calculations, customer record tracking with document/photo storage, and automatic SQLite database backups.
 
 ---
 
-**Last Updated:** January 2024
-**Status:** Production Ready ✅
+## ✨ Key Features
+
+| Feature Area | Description |
+| :--- | :--- |
+| **👥 Customer Management** | Register customers with CNIC, photo/document uploads, father's name, and contact details. Search instantly by Name, Phone, or CNIC. |
+| **📋 Loan Management** | Easily create structured loan plans. Customize product details, total price, down payment, monthly duration, and interest rates. |
+| **📅 Installment Tracking** | Automatically generate monthly payment schedules. View statuses (Paid, Pending, Overdue) and record payments with a single click. |
+| **📈 Reports & Analytics** | Real-time dashboards. Export active loans, overdue payments, and revenue analytics directly to Microsoft Excel files (`.xlsx`). |
+| **💾 Automated Backups** | Create timestamped SQLite database backups directly from the sidebar. |
+| **🔒 Role-Based Access** | Secure login system with distinct **Admin** and **Employee** privilege levels. |
+
+---
+
+## 🛠️ Technology Stack
+
+- **Core Logic:** Python 3.8+
+- **GUI Framework:** PyQt6 (Qt Widgets)
+- **Database Layer:** SQLite 3 (self-configuring database)
+- **Document Handling:** Pillow (image resizing & compression)
+- **Export Formats:** OpenPyXL (Excel file generation)
+- **Date Utilities:** Python Dateutil
+
+---
+
+## 🚀 Quick Start Guide
+
+### 📋 Prerequisites
+Ensure you have Python 3.8 or higher installed on your computer. Make sure to check **"Add Python to PATH"** during installation.
+
+### 📥 Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone git@github.com:farzeenkhantareen/loan-management-desktop-app.git
+   cd loan-management-desktop-app
+   ```
+
+2. **Install all required dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Run the application:**
+   ```bash
+   python main.py
+   ```
+
+---
+
+## 🔑 Default Credentials
+
+Use the following default accounts to access the system:
+
+| Role | Username | Password | Permission Level |
+| :--- | :--- | :--- | :--- |
+| **System Administrator** | `admin` | `admin123` | Full dashboard, user control, reporting, and database settings |
+| **Staff Member** | `employee` | `emp123` | Create loans, register customers, mark installments |
+
+---
+
+## 📂 Project Directory Structure
+
+```
+loan-management-desktop-app/
+├── main.py                    # Application Entrypoint
+├── requirements.txt           # Package Dependencies
+├── README.md                  # Project Documentation
+├── SETUP_GUIDE.md             # Administrator Setup Manual
+├── USER_MANUAL.md             # User Quick-Start Guide
+│
+├── config/
+│   └── settings.py            # Global Settings (Interest, terms, currencies)
+│
+├── database/
+│   ├── db_manager.py          # Database queries & backups
+│   └── db_models.py           # SQLite Schema & table definitions
+│
+├── ui/
+│   ├── login_window.py        # Authenticate Window
+│   ├── main_window.py         # Main Layout & Sidebar
+│   ├── dashboard.py           # Statistics & Quick summaries
+│   ├── customer_management.py # View & register customers
+│   ├── customer_profile.py    # Detailed overview of a customer & active loans
+│   ├── loan_management.py     # Loan term designer
+│   ├── installment_management.py # Installment payments tracker
+│   ├── search_window.py       # Global database search
+│   ├── reports_window.py      # Charts, lists & Excel exports
+│   └── dialogs.py             # Reusable UI widgets
+│
+└── utils/
+    ├── calculations.py        # Financial formulas & interest calculations
+    └── validators.py          # Form input validation (CNIC, phone format)
+```
+
+---
+
+## 📊 Database Schema Summary
+
+The database uses SQLite 3 and contains the following tables:
+
+*   **Users:** `user_id`, `username`, `password`, `role`, `full_name`, `created_at`
+*   **Customers:** `customer_id`, `name`, `father_name`, `phone`, `email`, `cnic`, `address`, `photo_path`, `cnic_image_path`
+*   **Loans:** `loan_id`, `customer_id`, `product_name`, `total_price`, `advance_payment`, `remaining_balance`, `monthly_installment`, `duration_months`, `interest_rate`, `status`
+*   **Installments:** `installment_id`, `loan_id`, `installment_number`, `due_date`, `amount`, `paid_status`, `paid_date`, `remaining_balance`
+*   **Payments:** `payment_id`, `installment_id`, `payment_date`, `amount_paid`, `payment_method`, `notes`
+
+---
+
+## 📈 Financial Calculation Model
+
+Below is an example calculation model executed by the system:
+
+*   **Product Price:** Rs. 34,000
+*   **Advance/Down Payment:** Rs. 8,000
+*   **Interest Rate:** 14%
+*   **Term Length:** 6 Months
+
+$$\text{Remaining Principal} = 34,000 - 8,000 = 26,000$$
+$$\text{Total to Repay (with Interest)} = 26,000 \times (1 + 0.14) = 29,640$$
+$$\text{Monthly Installment} = 29,640 \div 6 = 4,940$$
+
+---
+
+## ⚙️ Configuration & Customization
+
+Open [config/settings.py](file:///c:/Users/farze/Downloads/loan-management-desktop-application(2)/config/settings.py) to configure:
+- Currency Symbol (`Rs.`, `$`, `€`, etc.)
+- Default Interest Rates
+- Minimum & Maximum Loan terms
+- File upload directories & image file limits
+
+---
+
+## 📄 License
+
+This software is proprietary to the organization. All rights reserved.
+
+---
+
+## ✉️ Support & Contact
+
+For issues, bug reports, or custom modifications, please contact support.
